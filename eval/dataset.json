@@ -1,0 +1,745 @@
+{
+  "generated_note": "Synthetic but shaped on real incident patterns. Times are relative to a fixed base so runs are deterministic.",
+  "base_time": 1793534400,
+  "changes": [
+    {
+      "id": "c101",
+      "kind": "deploy",
+      "service": "hrms",
+      "at": 1793533680,
+      "summary": "hrms release v4.8.1, roster UI copy changes",
+      "touches": [
+        "hrms"
+      ],
+      "ref": "PR#2210",
+      "author": "ci"
+    },
+    {
+      "id": "c102",
+      "kind": "config_push",
+      "service": "ci-pipeline",
+      "at": 1793533320,
+      "summary": "deploy workflow regenerated shared nginx upstream map",
+      "touches": [
+        "edge-proxy",
+        "hrms",
+        "lms",
+        "invoicing"
+      ],
+      "ref": "PR#2208",
+      "author": "ci"
+    },
+    {
+      "id": "c103",
+      "kind": "docs",
+      "service": "hrms",
+      "at": 1793534100,
+      "summary": "update hrms runbook wording",
+      "touches": [
+        "hrms"
+      ],
+      "ref": "PR#2211",
+      "author": "ci"
+    },
+    {
+      "id": "c201",
+      "kind": "schema_migration",
+      "service": "roster-db",
+      "at": 1793529000,
+      "summary": "add composite index on roster(shift_id, site_id)",
+      "touches": [
+        "roster-db"
+      ],
+      "ref": "PR#1904",
+      "author": "ci"
+    },
+    {
+      "id": "c202",
+      "kind": "config_push",
+      "service": "platform",
+      "at": 1793533080,
+      "summary": "lower roster-svc container memory limit 2Gi to 1Gi",
+      "touches": [
+        "roster-svc"
+      ],
+      "ref": "PR#1911",
+      "author": "ci"
+    },
+    {
+      "id": "c203",
+      "kind": "deploy",
+      "service": "roster-svc",
+      "at": 1793531400,
+      "summary": "roster-svc v2.3.0",
+      "touches": [
+        "roster-svc"
+      ],
+      "ref": "PR#1908",
+      "author": "ci"
+    },
+    {
+      "id": "c301",
+      "kind": "config_push",
+      "service": "platform",
+      "at": 1793532900,
+      "summary": "rotate vault path for auth signing material",
+      "touches": [
+        "auth-svc",
+        "vault"
+      ],
+      "ref": "PR#3301",
+      "author": "ci"
+    },
+    {
+      "id": "c302",
+      "kind": "deploy",
+      "service": "auth-svc",
+      "at": 1793533920,
+      "summary": "auth-svc v9.1.2 login page restyle",
+      "touches": [
+        "auth-svc"
+      ],
+      "ref": "PR#3304",
+      "author": "ci"
+    },
+    {
+      "id": "c401",
+      "kind": "schema_migration",
+      "service": "events-svc",
+      "at": 1793533500,
+      "summary": "rename learner_event.ts to occurred_at",
+      "touches": [
+        "events-svc"
+      ],
+      "ref": "PR#5501",
+      "author": "ci"
+    },
+    {
+      "id": "c402",
+      "kind": "feature_flag",
+      "service": "analytics",
+      "at": 1793534160,
+      "summary": "enable new revenue chart for internal users",
+      "touches": [
+        "analytics"
+      ],
+      "ref": "FF-882",
+      "author": "ci"
+    },
+    {
+      "id": "c501",
+      "kind": "config_push",
+      "service": "txn-etl",
+      "at": 1793532300,
+      "summary": "repartition daily txn job 200 to 20 partitions",
+      "touches": [
+        "txn-etl"
+      ],
+      "ref": "PR#7701",
+      "author": "ci"
+    },
+    {
+      "id": "c502",
+      "kind": "dependency_bump",
+      "service": "txn-etl",
+      "at": 1793530200,
+      "summary": "bump pyspark 3.4.1 to 3.5.0",
+      "touches": [
+        "txn-etl"
+      ],
+      "ref": "PR#7698",
+      "author": "ci"
+    },
+    {
+      "id": "c600",
+      "kind": "deploy",
+      "service": "pricing",
+      "at": 1793534280,
+      "summary": "pricing v7.0.0 routine release",
+      "touches": [
+        "pricing"
+      ],
+      "ref": "PR#9000",
+      "author": "ci"
+    },
+    {
+      "id": "c601",
+      "kind": "deploy",
+      "service": "pricing",
+      "at": 1793533740,
+      "summary": "pricing v7.1.0 routine release",
+      "touches": [
+        "pricing"
+      ],
+      "ref": "PR#9001",
+      "author": "ci"
+    },
+    {
+      "id": "c602",
+      "kind": "deploy",
+      "service": "pricing",
+      "at": 1793533200,
+      "summary": "pricing v7.2.0 routine release",
+      "touches": [
+        "pricing"
+      ],
+      "ref": "PR#9002",
+      "author": "ci"
+    },
+    {
+      "id": "c603",
+      "kind": "deploy",
+      "service": "pricing",
+      "at": 1793532660,
+      "summary": "pricing v7.3.0 routine release",
+      "touches": [
+        "pricing"
+      ],
+      "ref": "PR#9003",
+      "author": "ci"
+    },
+    {
+      "id": "c604",
+      "kind": "deploy",
+      "service": "pricing",
+      "at": 1793532120,
+      "summary": "pricing v7.4.0 routine release",
+      "touches": [
+        "pricing"
+      ],
+      "ref": "PR#9004",
+      "author": "ci"
+    },
+    {
+      "id": "c605",
+      "kind": "deploy",
+      "service": "pricing",
+      "at": 1793531580,
+      "summary": "pricing v7.5.0 routine release",
+      "touches": [
+        "pricing"
+      ],
+      "ref": "PR#9005",
+      "author": "ci"
+    },
+    {
+      "id": "c606",
+      "kind": "deploy",
+      "service": "pricing",
+      "at": 1793531040,
+      "summary": "pricing v7.6.0 routine release",
+      "touches": [
+        "pricing"
+      ],
+      "ref": "PR#9006",
+      "author": "ci"
+    },
+    {
+      "id": "c607",
+      "kind": "deploy",
+      "service": "pricing",
+      "at": 1793530500,
+      "summary": "pricing v7.7.0 routine release",
+      "touches": [
+        "pricing"
+      ],
+      "ref": "PR#9007",
+      "author": "ci"
+    },
+    {
+      "id": "c608",
+      "kind": "deploy",
+      "service": "pricing",
+      "at": 1793529960,
+      "summary": "pricing v7.8.0 routine release",
+      "touches": [
+        "pricing"
+      ],
+      "ref": "PR#9008",
+      "author": "ci"
+    },
+    {
+      "id": "c609",
+      "kind": "deploy",
+      "service": "pricing",
+      "at": 1793529420,
+      "summary": "pricing v7.9.0 routine release",
+      "touches": [
+        "pricing"
+      ],
+      "ref": "PR#9009",
+      "author": "ci"
+    },
+    {
+      "id": "c610",
+      "kind": "deploy",
+      "service": "pricing",
+      "at": 1793528880,
+      "summary": "pricing v7.10.0 routine release",
+      "touches": [
+        "pricing"
+      ],
+      "ref": "PR#9010",
+      "author": "ci"
+    },
+    {
+      "id": "c611",
+      "kind": "deploy",
+      "service": "pricing",
+      "at": 1793528340,
+      "summary": "pricing v7.11.0 routine release",
+      "touches": [
+        "pricing"
+      ],
+      "ref": "PR#9011",
+      "author": "ci"
+    },
+    {
+      "id": "c612",
+      "kind": "deploy",
+      "service": "pricing",
+      "at": 1793527800,
+      "summary": "pricing v7.12.0 routine release",
+      "touches": [
+        "pricing"
+      ],
+      "ref": "PR#9012",
+      "author": "ci"
+    },
+    {
+      "id": "c613",
+      "kind": "deploy",
+      "service": "pricing",
+      "at": 1793527260,
+      "summary": "pricing v7.13.0 routine release",
+      "touches": [
+        "pricing"
+      ],
+      "ref": "PR#9013",
+      "author": "ci"
+    },
+    {
+      "id": "c650",
+      "kind": "config_push",
+      "service": "platform",
+      "at": 1793530800,
+      "summary": "reduce checkout db connection pool 40 to 10",
+      "touches": [
+        "checkout"
+      ],
+      "ref": "PR#9500",
+      "author": "ci"
+    },
+    {
+      "id": "c701",
+      "kind": "docs",
+      "service": "search-svc",
+      "at": 1793510400,
+      "summary": "add architecture diagram",
+      "touches": [
+        "search-svc"
+      ],
+      "ref": "PR#6601",
+      "author": "ci"
+    },
+    {
+      "id": "c801",
+      "kind": "schema_migration",
+      "service": "core-db",
+      "at": 1793533200,
+      "summary": "drop unused column billing.legacy_ref, rebuild stats",
+      "touches": [
+        "core-db"
+      ],
+      "ref": "PR#4401",
+      "author": "ci"
+    },
+    {
+      "id": "c802",
+      "kind": "deploy",
+      "service": "reports",
+      "at": 1793532000,
+      "summary": "reports v3.2.0 export formatting",
+      "touches": [
+        "reports"
+      ],
+      "ref": "PR#4399",
+      "author": "ci"
+    },
+    {
+      "id": "c901",
+      "kind": "config_push",
+      "service": "platform",
+      "at": 1793535000,
+      "summary": "raise gateway timeout 30s to 60s (incident mitigation)",
+      "touches": [
+        "gateway"
+      ],
+      "ref": "PR#8802",
+      "author": "ci"
+    },
+    {
+      "id": "c902",
+      "kind": "infra_change",
+      "service": "platform",
+      "at": 1793532720,
+      "summary": "tighten egress firewall on gateway subnet",
+      "touches": [
+        "gateway"
+      ],
+      "ref": "PR#8799",
+      "author": "ci"
+    },
+    {
+      "id": "c1001",
+      "kind": "feature_flag",
+      "service": "notify-svc",
+      "at": 1793533860,
+      "summary": "enable batched digest sending",
+      "touches": [
+        "notify-svc"
+      ],
+      "ref": "FF-901",
+      "author": "ci"
+    },
+    {
+      "id": "c1002",
+      "kind": "deploy",
+      "service": "unrelated-svc",
+      "at": 1793534040,
+      "summary": "unrelated-svc v1.1.0",
+      "touches": [
+        "unrelated-svc"
+      ],
+      "ref": "PR#7001",
+      "author": "ci"
+    },
+    {
+      "id": "c1101",
+      "kind": "infra_change",
+      "service": "platform",
+      "at": 1793532600,
+      "summary": "replace public SFTP route with private networking",
+      "touches": [
+        "sftp-sync"
+      ],
+      "ref": "PR#5101",
+      "author": "ci"
+    },
+    {
+      "id": "c1102",
+      "kind": "deploy",
+      "service": "sftp-sync",
+      "at": 1793527200,
+      "summary": "sftp-sync v1.4.0",
+      "touches": [
+        "sftp-sync"
+      ],
+      "ref": "PR#5099",
+      "author": "ci"
+    },
+    {
+      "id": "c1201",
+      "kind": "dependency_bump",
+      "service": "ingest-svc",
+      "at": 1793532840,
+      "summary": "bump requests 2.28 to 2.32, urllib3 1.26 to 2.2",
+      "touches": [
+        "ingest-svc"
+      ],
+      "ref": "PR#6201",
+      "author": "ci"
+    },
+    {
+      "id": "c1202",
+      "kind": "scaling_change",
+      "service": "ingest-svc",
+      "at": 1793531100,
+      "summary": "ingest-svc replicas 3 to 6",
+      "touches": [
+        "ingest-svc"
+      ],
+      "ref": "PR#6198",
+      "author": "ci"
+    }
+  ],
+  "docs": [
+    {
+      "id": "rb-proxy",
+      "kind": "runbook",
+      "title": "Edge proxy returns 502 for one app",
+      "services": [
+        "hrms",
+        "edge-proxy",
+        "lms",
+        "invoicing"
+      ],
+      "body": "Check whether the shared nginx upstream map still contains a server block for the app. The deploy workflow regenerates the map and has previously dropped entries for apps not in its template. Reload nginx with a zero-downtime reload after restoring the block. A 502 from edge with the app container healthy almost always means the upstream map, not the app."
+    },
+    {
+      "id": "pm-proxy-2026-03",
+      "kind": "postmortem",
+      "title": "Postmortem: three apps 502 after unrelated release",
+      "services": [
+        "hrms",
+        "edge-proxy"
+      ],
+      "body": "A release pipeline for one application rewrote the shared reverse proxy configuration and removed upstream entries for three others. The released application was healthy throughout, which sent the first thirty minutes of investigation in the wrong direction. Shared configuration owned by a pipeline is owned by nobody."
+    },
+    {
+      "id": "rb-pg-slow",
+      "kind": "runbook",
+      "title": "Postgres query latency spike",
+      "services": [
+        "roster-svc",
+        "roster-db",
+        "core-db",
+        "reports"
+      ],
+      "body": "Pull the plan with EXPLAIN ANALYZE before changing anything. Check pg_stat_user_tables for n_dead_tup and last_autovacuum. A large never-vacuumed table produces plans that look correct and run slowly. Also check the container memory limit: a limit below the working set turns an in-memory sort into a disk sort and shows up as latency, not as OOM."
+    },
+    {
+      "id": "rb-auth-sso",
+      "kind": "runbook",
+      "title": "SSO logins failing with signature errors",
+      "services": [
+        "auth-svc",
+        "vault"
+      ],
+      "body": "Signature validation failures usually mean the application is reading a different signing certificate than the identity provider is using. Confirm the secret path the service resolves at runtime, not the one in the manifest. A rotated vault path leaves the old secret readable, so the service starts healthy and fails on first login."
+    },
+    {
+      "id": "pm-schema-drift",
+      "kind": "postmortem",
+      "title": "Postmortem: revenue DAG failed after upstream rename",
+      "services": [
+        "analytics",
+        "events-svc"
+      ],
+      "body": "An upstream service renamed a timestamp field. The DAG failed on the first run after the change with a null-key error that named our column, not theirs. Contract tests on the upstream event schema would have caught this at their merge rather than our 06:00 run."
+    },
+    {
+      "id": "rb-spark-partitions",
+      "kind": "runbook",
+      "title": "Spark job runtime regression",
+      "services": [
+        "txn-etl"
+      ],
+      "body": "Compare partition count against input size. Too few partitions serialises the job onto a handful of executors and triples wall-clock time with no error. Check the shuffle read size per task; anything above a few hundred megabytes per task means repartition."
+    },
+    {
+      "id": "rb-conn-pool",
+      "kind": "runbook",
+      "title": "Checkout timeouts under normal load",
+      "services": [
+        "checkout"
+      ],
+      "body": "Check the connection pool size against concurrent request count. A pool smaller than peak concurrency queues requests and surfaces as timeouts rather than as pool errors. Confirm the effective pool size at runtime; the configured value and the effective value differ when the env var name changes."
+    },
+    {
+      "id": "rb-egress",
+      "kind": "runbook",
+      "title": "Outbound sync failing after network change",
+      "services": [
+        "sftp-sync",
+        "ingest-svc",
+        "gateway"
+      ],
+      "body": "Separate DNS failure from connect failure from TLS failure before escalating; each needs a different team. A connect timeout rather than a refusal usually means a cloud firewall rule. After moving to private networking confirm the egress route exists for the new subnet."
+    },
+    {
+      "id": "pm-tls-bump",
+      "kind": "postmortem",
+      "title": "Postmortem: TLS verification failures after dependency bump",
+      "services": [
+        "ingest-svc"
+      ],
+      "body": "A minor urllib3 major-version bump changed default certificate verification behaviour against a partner endpoint using an intermediate we had pinned. The bump passed CI because CI reaches a mock. Pin partner endpoints in an integration test that runs against the real host."
+    },
+    {
+      "id": "rb-notify",
+      "kind": "runbook",
+      "title": "Notification delivery delays",
+      "services": [
+        "notify-svc"
+      ],
+      "body": "Check whether batching is enabled. Batched digest sending trades latency for throughput and will show as a delivery delay rather than as a failure. Flag state is per-environment."
+    },
+    {
+      "id": "rb-search",
+      "kind": "runbook",
+      "title": "Search latency without a deploy",
+      "services": [
+        "search-svc"
+      ],
+      "body": "If nothing changed, look at load and at upstream dependencies. Check index size growth, query mix shift, and whether a downstream cache was evicted. Absence of a change is evidence, not a dead end."
+    },
+    {
+      "id": "rb-billing",
+      "kind": "runbook",
+      "title": "Reports failing after database maintenance",
+      "services": [
+        "reports",
+        "core-db"
+      ],
+      "body": "Shared database migrations affect every consumer, including ones the migration author does not know about. After a column drop or a stats rebuild, check consumers for cached plans referencing the old shape."
+    }
+  ],
+  "incidents": [
+    {
+      "id": "i01",
+      "service": "hrms",
+      "metric": "http_5xx_ratio",
+      "summary": "hrms returning 502 from edge proxy, container healthy",
+      "depends_on": [
+        "roster-db"
+      ],
+      "shared": [
+        "edge-proxy",
+        "core-db"
+      ],
+      "ground_truth": "c102",
+      "note": "The released app is healthy; the shared proxy map is the cause. Similarity matches the hrms deploy."
+    },
+    {
+      "id": "i02",
+      "service": "roster-svc",
+      "metric": "query_latency_p95",
+      "summary": "roster query p95 rose from 400ms to 4-11s, no error rate change",
+      "depends_on": [
+        "roster-db"
+      ],
+      "shared": [
+        "core-db"
+      ],
+      "ground_truth": "c202",
+      "note": "The index migration reads as the obvious match; the memory limit cut is the cause."
+    },
+    {
+      "id": "i03",
+      "service": "auth-svc",
+      "metric": "login_failure_ratio",
+      "summary": "SSO logins failing with signature validation errors",
+      "depends_on": [
+        "vault"
+      ],
+      "shared": [
+        "edge-proxy"
+      ],
+      "ground_truth": "c301",
+      "note": "A login-page deploy is closer in time and mentions login; the vault path change is the cause."
+    },
+    {
+      "id": "i04",
+      "service": "analytics",
+      "metric": "dag_failure",
+      "summary": "daily_revenue DAG failed with null key on occurred_at",
+      "depends_on": [
+        "events-svc"
+      ],
+      "shared": [
+        "core-db"
+      ],
+      "ground_truth": "c401",
+      "note": "Upstream schema migration beats a closer direct flag flip on change-type prior."
+    },
+    {
+      "id": "i05",
+      "service": "txn-etl",
+      "metric": "job_runtime_seconds",
+      "summary": "daily transaction job runtime tripled, no failures",
+      "depends_on": [],
+      "shared": [
+        "core-db"
+      ],
+      "ground_truth": "c501",
+      "note": "Straightforward: the direct recent config push wins."
+    },
+    {
+      "id": "i06",
+      "service": "checkout",
+      "metric": "request_timeout_ratio",
+      "summary": "checkout timeouts under normal traffic",
+      "depends_on": [
+        "pricing"
+      ],
+      "shared": [
+        "core-db"
+      ],
+      "ground_truth": "c650",
+      "note": "Inverse-frequency test. 14 pricing deploys, one of them 2 minutes before the alert."
+    },
+    {
+      "id": "i07",
+      "service": "search-svc",
+      "metric": "query_latency_p99",
+      "summary": "search p99 doubled over an hour, no deploys",
+      "depends_on": [],
+      "shared": [
+        "core-db"
+      ],
+      "ground_truth": null,
+      "note": "No change explains this. The honest answer is that the change log does not cover it."
+    },
+    {
+      "id": "i08",
+      "service": "reports",
+      "metric": "job_failure_ratio",
+      "summary": "report exports failing with column does not exist",
+      "depends_on": [],
+      "shared": [
+        "core-db"
+      ],
+      "ground_truth": "c801",
+      "note": "Shared-infrastructure migration beats the service's own recent deploy."
+    },
+    {
+      "id": "i09",
+      "service": "gateway",
+      "metric": "upstream_timeout_ratio",
+      "summary": "gateway upstream timeouts to partner endpoint",
+      "depends_on": [],
+      "shared": [
+        "edge-proxy"
+      ],
+      "ground_truth": "c902",
+      "note": "A highly relevant config push exists but happened after the alert; it must be excluded."
+    },
+    {
+      "id": "i10",
+      "service": "notify-svc",
+      "metric": "delivery_delay_seconds",
+      "summary": "notification delivery delayed by 20 minutes",
+      "depends_on": [],
+      "shared": [
+        "core-db"
+      ],
+      "ground_truth": "c1001",
+      "note": "A low-prior flag flip is still the answer when it is the only direct change."
+    },
+    {
+      "id": "i11",
+      "service": "sftp-sync",
+      "metric": "sync_failure_ratio",
+      "summary": "nightly SFTP sync failing with connect timeout",
+      "depends_on": [],
+      "shared": [
+        "gateway"
+      ],
+      "ground_truth": "c1101",
+      "note": "Infra change beats an older direct deploy."
+    },
+    {
+      "id": "i12",
+      "service": "ingest-svc",
+      "metric": "tls_error_ratio",
+      "summary": "ingest TLS verification failures against partner API",
+      "depends_on": [],
+      "shared": [
+        "gateway"
+      ],
+      "ground_truth": "c1201",
+      "note": "Dependency bump beats a scaling change on both recency and prior."
+    }
+  ]
+}
