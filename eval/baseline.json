@@ -1,0 +1,18 @@
+{
+  "correlation_ranker": {
+    "n": 12,
+    "cause@1": 0.75,
+    "cause@3": 1.0,
+    "evidence_precision": 1.0,
+    "p95_ms": 0.57,
+    "tokens_total": 0
+  },
+  "similarity_baseline": {
+    "n": 12,
+    "cause@1": 0.5,
+    "cause@3": 0.5833,
+    "evidence_precision": 1.0,
+    "p95_ms": 0.59,
+    "tokens_total": 0
+  }
+}
