@@ -1,0 +1,13 @@
+# The engine, the eval harness and the demo run on the Python standard library
+# alone. That is a deliberate constraint, not an accident of scope.
+#
+# This gets deployed inside environments where installing a package means a
+# ticket, a proxy allowlist entry and a security review. A tool that needs a
+# dependency tree before it can tell you anything is a tool you cannot run in
+# the first week, which is the week it matters.
+#
+# BM25 is implemented here rather than imported for the same reason. If you add
+# dense retrieval, its dependencies go below this line and stay optional.
+
+# Optional, only for dense retrieval. Prove the gain with eval/harness.py first.
+# sentence-transformers>=3.0
