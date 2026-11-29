@@ -1,0 +1,99 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # No install step. The engine runs on the standard library, and keeping CI
+      # dependency-free means a broken upstream package can never be mistaken for
+      # a broken ranker.
+
+      - name: Dataset integrity
+        run: |
+          python - <<'PY'
+          import json
+          d = json.load(open("eval/dataset.json"))
+          ids = {c["id"] for c in d["changes"]}
+          bad = [i["id"] for i in d["incidents"]
+                 if i["ground_truth"] and i["ground_truth"] not in ids]
+          assert not bad, f"incidents point at changes that do not exist: {bad}"
+          abstain = [i for i in d["incidents"] if i["ground_truth"] is None]
+          assert abstain, "the eval set needs at least one incident no change explains"
+          print(f"{len(d['incidents'])} incidents, {len(d['changes'])} changes, "
+                f"{len(d['docs'])} documents, {len(abstain)} abstain case(s)")
+          PY
+
+      - name: Prompt is a versioned artifact
+        run: |
+          python - <<'PY'
+          import sys
+          sys.path.insert(0, "engine")
+          from rca import prompt_version
+          v = prompt_version()
+          assert "@missing" not in v, "prompt file is missing; reports would be unattributable"
+          print(f"prompt {v}")
+          PY
+
+      # The gate. Fails on a quality regression against the locked baseline, and
+      # fails if the correlation ranker stops beating the similarity baseline,
+      # which is the premise the whole project rests on. A unit test cannot catch
+      # either, because nothing here throws when it gets worse.
+      - name: Eval gate
+        run: python eval/harness.py
+
+      # The engine must stay useful with no model reachable, because in a
+      # customer environment on day one it usually is not.
+      - name: Runs offline with no API key
+        env:
+          ANTHROPIC_API_KEY: ""
+        run: |
+          python demo.py --incident i01 --json > out.json
+          python - <<'PY'
+          import json
+          r = json.load(open("out.json"))
+          assert r["mode"] == "offline", r["mode"]
+          assert r["hypotheses"], "no hypotheses produced"
+          assert r["narrative"].strip(), "empty narrative"
+          for h in r["hypotheses"]:
+              assert h["owner"], f"hypothesis {h['change_id']} has no owner"
+              assert h["reasoning"], f"hypothesis {h['change_id']} has no reasoning"
+          print(f"offline report ok: {len(r['hypotheses'])} hypotheses, "
+                f"top {r['hypotheses'][0]['change_id']} "
+                f"at {r['hypotheses'][0]['confidence']}")
+          PY
+
+      # A system that always names a cause is not useful, it is confident. This
+      # asserts the engine will say "I do not know" when the change log does not
+      # explain the alert.
+      - name: Abstains when no change explains the alert
+        run: |
+          python demo.py --incident i07 | tee i07.txt
+          grep -q "No change in the log" i07.txt || {
+            echo "::error::i07 should decline to name a cause"
+            exit 1
+          }
+
+      - name: Alerting rules parse
+        run: |
+          python - <<'PY'
+          import json, re
+          # No PyYAML by design, so this is a structural check rather than a
+          # full parse: enough to catch a truncated file or a lost rule.
+          text = open("observability/rca.rules.yml").read()
+          alerts = re.findall(r"^\s*- alert:\s*(\S+)", text, re.M)
+          records = re.findall(r"^\s*- record:\s*(\S+)", text, re.M)
+          assert len(alerts) >= 4, f"expected 4+ alerts, found {alerts}"
+          assert len(records) >= 4, f"expected 4+ recording rules, found {records}"
+          print(f"{len(records)} recording rules, {len(alerts)} alerts: {', '.join(alerts)}")
+          PY
