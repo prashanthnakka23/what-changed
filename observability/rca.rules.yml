@@ -1,0 +1,111 @@
+# Prometheus rules for the RCA engine itself.
+#
+# A system that explains incidents needs to be observable, or the first time it
+# quietly degrades is the first time someone trusts a wrong answer at 3am. These
+# rules watch the engine, not the services it investigates.
+#
+# The alert worth reading twice is RCAAbstainRateRising. The engine abstains when
+# no change in the log explains an alert. A rising abstain rate almost never
+# means incidents got mysterious: it means an ingest adapter broke and part of
+# the change log stopped arriving. The engine's honesty is the early warning for
+# its own data pipeline, which is the single most useful property it has.
+
+groups:
+  - name: rca-engine
+    interval: 30s
+    rules:
+
+      # ---- recording rules ------------------------------------------------
+
+      - record: rca:investigations:rate5m
+        expr: rate(rca_investigations_total[5m])
+
+      - record: rca:abstain:ratio5m
+        expr: |
+          rate(rca_investigations_total{outcome="abstained"}[5m])
+            /
+          clamp_min(rate(rca_investigations_total[5m]), 1e-9)
+
+      - record: rca:confidence:p50
+        expr: histogram_quantile(0.50, rate(rca_top_confidence_bucket[15m]))
+
+      - record: rca:latency:p95
+        expr: histogram_quantile(0.95, rate(rca_stage_duration_seconds_bucket[5m]))
+
+      # Cost per investigation, so a prompt change that triples spend is visible
+      # the same day rather than at the end of the billing month.
+      - record: rca:cost_usd:per_investigation5m
+        expr: |
+          rate(rca_tokens_total{direction="input"}[5m]) * 3e-6
+            + rate(rca_tokens_total{direction="output"}[5m]) * 15e-6
+            / clamp_min(rate(rca_investigations_total[5m]), 1e-9)
+
+      # ---- alerting rules -------------------------------------------------
+
+      - alert: RCAAbstainRateRising
+        expr: rca:abstain:ratio5m > 0.4
+        for: 30m
+        labels:
+          severity: warning
+          owner: platform
+        annotations:
+          summary: "RCA engine abstains on {{ $value | humanizePercentage }} of alerts"
+          description: >
+            The engine is finding no change that explains incoming alerts. The
+            usual cause is not that incidents became mysterious, it is that an
+            ingest adapter stopped delivering. Check ingest coverage before
+            assuming the ranker regressed.
+
+      - alert: RCAChangeLogStale
+        expr: time() - rca_change_log_newest_timestamp_seconds > 3600 * 6
+        for: 15m
+        labels:
+          severity: warning
+          owner: platform
+        annotations:
+          summary: "Newest change in the log is {{ $value | humanizeDuration }} old"
+          description: >
+            Either nothing has shipped in six hours, which is plausible overnight
+            and suspicious at midday, or an adapter is failing silently. The
+            engine will keep producing confident reports from a stale log, which
+            is the failure mode this alert exists to catch.
+
+      - alert: RCAConfidenceCollapsed
+        expr: rca:confidence:p50 < 0.3
+        for: 1h
+        labels:
+          severity: warning
+          owner: platform
+        annotations:
+          summary: "Median top-candidate confidence has fallen to {{ $value }}"
+          description: >
+            The ranker is no longer separating candidates. Check whether one
+            service began changing far more often than the rest, which drags
+            every score down through frequency damping.
+
+      - alert: RCANarrationDegraded
+        expr: rate(rca_investigations_total{mode="offline-fallback"}[15m]) > 0
+        for: 10m
+        labels:
+          severity: info
+          owner: platform
+        annotations:
+          summary: "Narration is falling back to templates"
+          description: >
+            The model endpoint is unreachable. Ranking and evidence are
+            unaffected, so reports are still correct, just less readable. Not
+            page-worthy. Check egress and the API key before the next incident
+            rather than during it.
+
+      - alert: RCALatencyHigh
+        expr: rca:latency:p95 > 5
+        for: 10m
+        labels:
+          severity: warning
+          owner: platform
+        annotations:
+          summary: "RCA p95 latency {{ $value }}s"
+          description: >
+            Correlation and retrieval run in single-digit milliseconds, so this
+            is almost always the narration call. Confirm with the per-stage
+            histogram before touching the ranker.
